@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1260 891" font-family="Helvetica,Arial,sans-serif">
+<path d="M22 22 L1238 22 L1238 869 L22 869Z" stroke="#10354B" stroke-width="1.8" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="58" font-size="13" font-weight="700" text-anchor="start" fill="#007869">TRANSFER SYSTEMS     /     PIPING AND INSTRUMENTATION DIAGRAM</text>
+<text x="49" y="101" font-size="32" font-weight="700" text-anchor="start" fill="#10354B">Pump discharge flow control</text>
+<text x="973" y="60" font-size="15" font-weight="700" text-anchor="start" fill="#AC3924">CONCEPT    /    FOR REVIEW</text>
+<text x="973" y="96" font-size="14" font-weight="700" text-anchor="start" fill="#10354B">PID-100-001    /    A    /    1 OF 1</text>
+<path d="M50 122 L1210 122" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145 395 L194 395" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 395 L288 395" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M353 330 L448 330" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 330 L585 330" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M595 330 L900 330" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M932 330 L1014 330" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1046 330 L1100 330" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51 380 L130 380 L145 395 L130 410 L51 410Z" stroke="#2054BC" stroke-width="1.7" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94" y="400" font-size="14" font-weight="700" text-anchor="middle" fill="#2054BC">FEED</text>
+<path d="M1100 315 L1195 315 L1210 330 L1195 345 L1100 345Z" stroke="#2054BC" stroke-width="1.7" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1150" y="335" font-size="13" font-weight="700" text-anchor="middle" fill="#2054BC">TO HEADER</text>
+<path d="M194 385 L226 405 L226 385 L194 405Z" stroke="#213B4E" stroke-width="1.9" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210" y="370" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">HV-101</text>
+<path d="M278 395 L266 400 L269 395 L266 390Z" stroke="#2054BC" stroke-width="1" fill="#2054BC" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M294 450 L313 415 L347 415 L366 450Z" stroke="#213B4E" stroke-width="1.6" fill="#D6E4E8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346 359 L346 330 L360 330 L360 371Z" stroke="#213B4E" stroke-width="2" fill="#EFF5F4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M372 395 C372 418.196 353.196 437 330 437 C306.804 437 288 418.196 288 395 C288 371.804 306.804 353 330 353 C353.196 353 372 371.804 372 395Z" stroke="#213B4E" stroke-width="2" fill="#EFF5F4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M342 395 C342 401.627 336.627 407 330 407 C323.373 407 318 401.627 318 395 C318 388.373 323.373 383 330 383 C336.627 383 342 388.373 342 395Z" stroke="#213B4E" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="477" font-size="17" font-weight="700" text-anchor="middle" fill="#10354B">P-101</text>
+<text x="330" y="497" font-size="13" font-weight="400" text-anchor="middle" fill="#007869">Transfer pump</text>
+<path d="M426 330 L414 335 L417 330 L414 325Z" stroke="#2054BC" stroke-width="1" fill="#2054BC" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M448 318 L480 330 L448 342Z" stroke="#213B4E" stroke-width="1.8" fill="#213B4E" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 316 L480 344" stroke="#213B4E" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="365" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">NRV-101</text>
+<path d="M585 315 L585 345" stroke="#213B4E" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M595 315 L595 345" stroke="#213B4E" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590 243 L590 333" stroke="#213B4E" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M585 330 L595 330" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="590" y="365" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">FE-101</text>
+<path d="M618 215 C618 230.464 605.464 243 590 243 C574.536 243 562 230.464 562 215 C562 199.536 574.536 187 590 187 C605.464 187 618 199.536 618 215Z" stroke="#213B4E" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="590" y="210" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">FT</text>
+<text x="590" y="232" font-size="14" font-weight="400" text-anchor="middle" fill="#10354B">101</text>
+<path d="M723 187 L779 187 L779 243 L723 243Z" stroke="#213B4E" stroke-width="1.8" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M779 215 C779 230.464 766.464 243 751 243 C735.536 243 723 230.464 723 215 C723 199.536 735.536 187 751 187 C766.464 187 779 199.536 779 215Z" stroke="#213B4E" stroke-width="2" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M723 215 L779 215" stroke="#213B4E" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="751" y="210" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">FIC</text>
+<text x="751" y="232" font-size="14" font-weight="400" text-anchor="middle" fill="#10354B">101</text>
+<path d="M618 215 L723 215" stroke="#007869" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M779 215 L916 215 L916 269" stroke="#007869" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M722 215 L710 220 L713 215 L710 210Z" stroke="#007869" stroke-width="1" fill="#007869" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M916 268 L911 256 L921 256Z" stroke="#007869" stroke-width="1" fill="#007869" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="751" y="166" font-size="13" font-weight="700" text-anchor="middle" fill="#007869">FLOW CONTROL    /    LOOP 101</text>
+<path d="M900 320 L932 340 L932 320 L900 340Z" stroke="#213B4E" stroke-width="1.9" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M916 286 L916 330" stroke="#213B4E" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M895 286 C895 263 937 263 937 286Z" stroke="#213B4E" stroke-width="1.8" fill="#DDF4EE" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="916" y="365" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">FV-101</text>
+<path d="M1014 320 L1046 340 L1046 320 L1014 340Z" stroke="#213B4E" stroke-width="1.9" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1030" y="365" font-size="14" font-weight="700" text-anchor="middle" fill="#10354B">HV-102</text>
+<path d="M872 330 L860 335 L863 330 L860 325Z" stroke="#2054BC" stroke-width="1" fill="#2054BC" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1092 330 L1080 335 L1083 330 L1080 325Z" stroke="#2054BC" stroke-width="1" fill="#2054BC" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="744" y="314" font-size="14" font-weight="700" text-anchor="middle" fill="#2054BC">P-1002</text>
+<text x="209" y="435" font-size="14" font-weight="700" text-anchor="middle" fill="#2054BC">P-1001</text>
+<path d="M700 452 L752 452" stroke="#2054BC" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="764" y="457" font-size="13" font-weight="400" text-anchor="start" fill="#10354B">Process line</text>
+<path d="M902 452 L954 452" stroke="#007869" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="968" y="457" font-size="13" font-weight="400" text-anchor="start" fill="#10354B">Instrument signal</text>
+<text x="700" y="490" font-size="13" font-weight="400" text-anchor="start" fill="#516A78">P-1001 and P-1002 are illustrative line identifiers.</text>
+<path d="M50 531 L1210 531" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="569" font-size="16" font-weight="700" text-anchor="start" fill="#10354B">EQUIPMENT AND INSTRUMENT REGISTER</text>
+<text x="50" y="604" font-size="13" font-weight="700" text-anchor="start" fill="#007869">TAG</text>
+<text x="212" y="604" font-size="13" font-weight="700" text-anchor="start" fill="#007869">FUNCTION</text>
+<text x="427" y="604" font-size="13" font-weight="700" text-anchor="start" fill="#007869">SERVICE</text>
+<path d="M50 613 L656 613" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="633" font-size="13" font-weight="700" text-anchor="start" fill="#213B4E">P-101</text>
+<text x="212" y="633" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Centrifugal pump</text>
+<text x="427" y="633" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Transfers feed to the header</text>
+<path d="M50 642 L656 642" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="662" font-size="13" font-weight="700" text-anchor="start" fill="#213B4E">HV-101 / HV-102</text>
+<text x="212" y="662" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Manual valves</text>
+<text x="427" y="662" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Isolate the transfer line</text>
+<path d="M50 671 L656 671" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="691" font-size="13" font-weight="700" text-anchor="start" fill="#213B4E">NRV-101</text>
+<text x="212" y="691" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Check valve</text>
+<text x="427" y="691" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Limits reverse flow</text>
+<path d="M50 700 L656 700" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="720" font-size="13" font-weight="700" text-anchor="start" fill="#213B4E">FE-101 / FT-101</text>
+<text x="212" y="720" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Element and transmitter</text>
+<text x="427" y="720" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Measure discharge flow</text>
+<path d="M50 729 L656 729" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="749" font-size="13" font-weight="700" text-anchor="start" fill="#213B4E">FIC-101</text>
+<text x="212" y="749" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Indicating controller</text>
+<text x="427" y="749" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Compares flow with setpoint</text>
+<path d="M50 758 L656 758" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="778" font-size="13" font-weight="700" text-anchor="start" fill="#213B4E">FV-101</text>
+<text x="212" y="778" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Control valve</text>
+<text x="427" y="778" font-size="13" font-weight="400" text-anchor="start" fill="#213B4E">Adjusts flow to the header</text>
+<path d="M50 787 L656 787" stroke="#A8BDC6" stroke-width="0.65" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M679 556 L679 788" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="704" y="569" font-size="16" font-weight="700" text-anchor="start" fill="#10354B">ASSUMPTIONS AND REVIEW ITEMS</text>
+<text x="704" y="607" font-size="13" font-weight="700" text-anchor="start" fill="#007869">01</text>
+<text x="738" y="607" font-size="13" font-weight="400" text-anchor="start" fill="#10354B">Illustrative steady operation with a single transfer pump.</text>
+<text x="704" y="635" font-size="13" font-weight="700" text-anchor="start" fill="#007869">02</text>
+<text x="738" y="635" font-size="13" font-weight="400" text-anchor="start" fill="#10354B">Verify the pump duty, minimum flow and line specifications.</text>
+<text x="704" y="663" font-size="13" font-weight="700" text-anchor="start" fill="#007869">03</text>
+<text x="738" y="663" font-size="13" font-weight="400" text-anchor="start" fill="#10354B">Setpoint, actuator supply and valve failure position are open.</text>
+<text x="704" y="691" font-size="13" font-weight="700" text-anchor="start" fill="#007869">04</text>
+<text x="738" y="691" font-size="13" font-weight="400" text-anchor="start" fill="#10354B">Interlocks, drains, vents and relief design require separate review.</text>
+<path d="M704 720 L1210 720 L1210 787 L704 787Z" stroke="#516A78" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M774 720 L774 787" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M980 720 L980 787" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1104 720 L1104 787" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="715" y="742" font-size="11" font-weight="700" text-anchor="start" fill="#516A78">REV</text>
+<text x="715" y="770" font-size="15" font-weight="700" text-anchor="start" fill="#10354B">A</text>
+<text x="786" y="742" font-size="11" font-weight="700" text-anchor="start" fill="#516A78">DESCRIPTION</text>
+<text x="786" y="770" font-size="15" font-weight="700" text-anchor="start" fill="#10354B">Initial review draft</text>
+<text x="991" y="742" font-size="11" font-weight="700" text-anchor="start" fill="#516A78">SCALE</text>
+<text x="991" y="770" font-size="15" font-weight="700" text-anchor="start" fill="#10354B">NTS</text>
+<text x="1114" y="742" font-size="11" font-weight="700" text-anchor="start" fill="#516A78">SIZE</text>
+<text x="1114" y="770" font-size="15" font-weight="700" text-anchor="start" fill="#10354B">A3</text>
+<path d="M50 814 L1210 814" stroke="#A8BDC6" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="846" font-size="13" font-weight="700" text-anchor="start" fill="#007869">P&amp;ID GENERATOR     /     PID-100-001</text>
+<text x="704" y="846" font-size="13" font-weight="700" text-anchor="start" fill="#10354B">QUALIFIED ENGINEERING REVIEW REQUIRED</text>
+<text x="1051" y="846" font-size="12" font-weight="700" text-anchor="start" fill="#AC3924">NOT FOR CONSTRUCTION</text>
+</svg>
