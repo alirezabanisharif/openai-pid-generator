@@ -2,3 +2,5 @@
 *.pdf binary
 *.png binary
 /PID-Generator-OpenAI.zip export-ignore
+*.mp4 binary
+/docs/video/*.mp4 export-ignore

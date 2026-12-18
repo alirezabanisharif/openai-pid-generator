@@ -4,6 +4,14 @@ Turn a process flow diagram (PFD) into a **conceptual P&ID**, develop it into a 
 
 **[Download the plugin ZIP](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/PID-Generator-OpenAI.zip)** · [Read the user manual](docs/USER_MANUAL.md) · [Download the illustrated PDF manual](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/PID-Generator-User-Manual.pdf)
 
+## Can you spot the mistake?
+
+[![A pressure gauge and the opening question of the 40-second P&ID Generator demo. Download the English MP4.](docs/video/preview.jpg)](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4)
+
+**[Download the 40-second demo](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4)** · [English captions](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.srt) · [Original 28-second cut](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-LinkedIn-EN.mp4)
+
+Two gauges share a tag. Can you find both before the markup appears? At 0:16, check the pump discharge against [finding 4](docs/examples/review-findings.md). At 0:25, compare the same feed valve on the conceptual and detailed sheets. [Video chapters and credits](docs/video/README.md)
+
 ## One feed loop, two levels of detail
 
 The two views below come from the same ethanol column example. Follow the line from **FT-0101** to **FV-0101**. The control loop stays the same as the piping detail changes.
