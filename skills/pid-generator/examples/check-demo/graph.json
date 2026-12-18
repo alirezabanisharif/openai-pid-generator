@@ -1,0 +1,893 @@
+{
+ "format": "pid-graph/1",
+ "generator": "pid_read.py (openai-pid-generator)",
+ "plant": {
+  "name": "Check demo",
+  "source_file": "check-demo-pid.pdf"
+ },
+ "sheets": [
+  {
+   "page": 1,
+   "number": "40-DD-02-PR-PID-0001",
+   "title": "Test sheet for the P&ID check: separator and transfer pump",
+   "revision": "A",
+   "status": "issued for review"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "40-V-0201",
+   "type": "Equipment",
+   "label": "40-V-0201",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.3196,
+      0.2645,
+      0.3882,
+      0.5059
+     ]
+    }
+   ],
+   "tag": "40-V-0201",
+   "kind": "pressure_vessel",
+   "name": "SEPARATOR",
+   "attributes": {
+    "design_pressure": "10 barg",
+    "design_temperature": "120 degC"
+   }
+  },
+  {
+   "id": "40-P-0201",
+   "type": "Equipment",
+   "label": "40-P-0201",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.4095,
+      0.7271,
+      0.4331,
+      0.764
+     ]
+    }
+   ],
+   "tag": "40-P-0201",
+   "kind": "centrifugal_pump",
+   "attributes": {}
+  },
+  {
+   "id": "P01.V1",
+   "type": "Component",
+   "label": "gate_valve",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.1843,
+      0.3282,
+      0.1976,
+      0.347
+     ]
+    }
+   ],
+   "kind": "gate_valve",
+   "attributes": {}
+  },
+  {
+   "id": "P01.V2",
+   "type": "Component",
+   "label": "gate_valve",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.4175,
+      0.2122,
+      0.4308,
+      0.231
+     ]
+    }
+   ],
+   "kind": "gate_valve",
+   "attributes": {}
+  },
+  {
+   "id": "P01.V3",
+   "type": "Component",
+   "label": "gate_valve",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.3333,
+      0.229,
+      0.3466,
+      0.2478
+     ]
+    }
+   ],
+   "kind": "gate_valve",
+   "attributes": {}
+  },
+  {
+   "id": "PSV-0201",
+   "type": "Component",
+   "label": "PSV-0201",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.3319,
+      0.1995,
+      0.3452,
+      0.2183
+     ]
+    }
+   ],
+   "tag": "PSV-0201",
+   "kind": "relief_valve",
+   "attributes": {
+    "set": "10 barg",
+    "size": "1\"D2\"",
+    "case": "BLOCKED OUTLET",
+    "isa_letters": "PSV",
+    "variable": "pressure",
+    "loop": "0201"
+   }
+  },
+  {
+   "id": "P01.V4",
+   "type": "Component",
+   "label": "globe_valve",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.5944,
+      0.2853,
+      0.6077,
+      0.3041
+     ]
+    }
+   ],
+   "kind": "globe_valve",
+   "attributes": {}
+  },
+  {
+   "id": "P01.V5",
+   "type": "Component",
+   "label": "gate_valve",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.4218,
+      0.6313,
+      0.435,
+      0.65
+     ]
+    }
+   ],
+   "kind": "gate_valve",
+   "attributes": {}
+  },
+  {
+   "id": "LV-0201",
+   "type": "Component",
+   "label": "LV-0201",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.4998,
+      0.5843,
+      0.5169,
+      0.6085
+     ]
+    }
+   ],
+   "tag": "LV-0201",
+   "kind": "control_valve",
+   "attributes": {
+    "fail_position": "FC",
+    "isa_letters": "LV",
+    "variable": "level",
+    "loop": "0201"
+   }
+  },
+  {
+   "id": "PI-0203",
+   "type": "Instrument",
+   "label": "PI-0203",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.2326,
+      0.294,
+      0.2487,
+      0.3168
+     ]
+    }
+   ],
+   "tag": "PI-0203",
+   "kind": "indicator",
+   "attributes": {
+    "isa_letters": "PI",
+    "variable": "pressure",
+    "role": "indicator",
+    "location": "field",
+    "loop": "0203"
+   }
+  },
+  {
+   "id": "PI-0203#2",
+   "type": "Instrument",
+   "label": "PI-0203",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.3977,
+      0.6675,
+      0.4137,
+      0.6903
+     ]
+    }
+   ],
+   "tag": "PI-0203",
+   "kind": "indicator",
+   "attributes": {
+    "isa_letters": "PI",
+    "variable": "pressure",
+    "role": "indicator",
+    "location": "field",
+    "loop": "0203"
+   }
+  },
+  {
+   "id": "LT-0201",
+   "type": "Instrument",
+   "label": "LT-0201",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.4232,
+      0.3617,
+      0.4393,
+      0.3845
+     ]
+    }
+   ],
+   "tag": "LT-0201",
+   "kind": "transmitter",
+   "attributes": {
+    "isa_letters": "LT",
+    "variable": "level",
+    "role": "transmitter",
+    "location": "field",
+    "loop": "0201"
+   }
+  },
+  {
+   "id": "LIC-0201",
+   "type": "Instrument",
+   "label": "LIC-0201",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.4738,
+      0.3617,
+      0.4899,
+      0.3845
+     ]
+    }
+   ],
+   "tag": "LIC-0201",
+   "kind": "controller",
+   "attributes": {
+    "isa_letters": "LIC",
+    "variable": "level",
+    "role": "controller",
+    "location": "dcs",
+    "loop": "0201"
+   }
+  },
+  {
+   "id": "P01.OPC1",
+   "type": "OffPageConnector",
+   "label": "FROM FEED",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.05,
+      0.3296,
+      0.1115,
+      0.3456
+     ]
+    }
+   ],
+   "name": "FROM FEED",
+   "attributes": {
+    "direction": "in",
+    "other_drawing": "40-DD-01-PR-PID-0003",
+    "line_number": "4\"-P-40201-A1-N"
+   }
+  },
+  {
+   "id": "P01.OPC2",
+   "type": "OffPageConnector",
+   "label": "TO FLARE KO DRUM",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.7675,
+      0.2136,
+      0.829,
+      0.2297
+     ]
+    }
+   ],
+   "name": "TO FLARE KO DRUM",
+   "attributes": {
+    "direction": "out",
+    "other_drawing": "40-DD-02-PR-PID-0004"
+   }
+  },
+  {
+   "id": "P01.OPC3",
+   "type": "OffPageConnector",
+   "label": "TO FLARE",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.1588,
+      0.2008,
+      0.2212,
+      0.2169
+     ]
+    }
+   ],
+   "name": "TO FLARE",
+   "attributes": {
+    "direction": "out",
+    "other_drawing": "40-DD-02-PR-PID-0004"
+   }
+  },
+  {
+   "id": "P01.OPC4",
+   "type": "OffPageConnector",
+   "label": "TO STORAGE",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.7056,
+      0.5937,
+      0.7675,
+      0.6098
+     ]
+    }
+   ],
+   "name": "TO STORAGE",
+   "attributes": {
+    "direction": "out",
+    "other_drawing": "40-DD-02-PR-PID-0005"
+   }
+  },
+  {
+   "id": "BOUNDARY:NIT",
+   "type": "Boundary",
+   "label": "NIT",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001",
+     "bbox": [
+      0.6469,
+      0.288,
+      0.6696,
+      0.3014
+     ]
+    }
+   ],
+   "name": "NIT",
+   "attributes": {
+    "direction": "source"
+   }
+  },
+  {
+   "id": "P01.L1.1",
+   "type": "PipeSegment",
+   "label": "4\"-P-40201-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "4\"-P-40201-A1-N",
+   "attributes": {
+    "line": "L1",
+    "line_number": "4\"-P-40201-A1-N"
+   }
+  },
+  {
+   "id": "P01.L1.2",
+   "type": "PipeSegment",
+   "label": "4\"-P-40201-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "4\"-P-40201-A1-N",
+   "attributes": {
+    "line": "L1",
+    "line_number": "4\"-P-40201-A1-N"
+   }
+  },
+  {
+   "id": "P01.L2.1",
+   "type": "PipeSegment",
+   "label": "3\"-P-40202-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "3\"-P-40202-A1-N",
+   "attributes": {
+    "line": "L2",
+    "line_number": "3\"-P-40202-A1-N"
+   }
+  },
+  {
+   "id": "P01.L2.2",
+   "type": "PipeSegment",
+   "label": "3\"-P-40202-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "3\"-P-40202-A1-N",
+   "attributes": {
+    "line": "L2",
+    "line_number": "3\"-P-40202-A1-N"
+   }
+  },
+  {
+   "id": "P01.L3.1",
+   "type": "PipeSegment",
+   "label": "P01.L3.1",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "attributes": {
+    "line": "L3"
+   }
+  },
+  {
+   "id": "P01.L3.2",
+   "type": "PipeSegment",
+   "label": "P01.L3.2",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "attributes": {
+    "line": "L3"
+   }
+  },
+  {
+   "id": "P01.L3.3",
+   "type": "PipeSegment",
+   "label": "P01.L3.3",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "attributes": {
+    "line": "L3"
+   }
+  },
+  {
+   "id": "P01.L4.1",
+   "type": "PipeSegment",
+   "label": "1\"-NIT-40210-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "1\"-NIT-40210-A1-N",
+   "attributes": {
+    "line": "L4",
+    "line_number": "1\"-NIT-40210-A1-N"
+   }
+  },
+  {
+   "id": "P01.L4.2",
+   "type": "PipeSegment",
+   "label": "1\"-NIT-40210-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "1\"-NIT-40210-A1-N",
+   "attributes": {
+    "line": "L4",
+    "line_number": "1\"-NIT-40210-A1-N"
+   }
+  },
+  {
+   "id": "P01.L5.1",
+   "type": "PipeSegment",
+   "label": "4\"-P-40203-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "4\"-P-40203-A1-N",
+   "attributes": {
+    "line": "L5",
+    "line_number": "4\"-P-40203-A1-N"
+   }
+  },
+  {
+   "id": "P01.L6.1",
+   "type": "PipeSegment",
+   "label": "3\"-P-40204-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "3\"-P-40204-A1-N",
+   "attributes": {
+    "line": "L6",
+    "line_number": "3\"-P-40204-A1-N"
+   }
+  },
+  {
+   "id": "P01.L6.2",
+   "type": "PipeSegment",
+   "label": "3\"-P-40204-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "3\"-P-40204-A1-N",
+   "attributes": {
+    "line": "L6",
+    "line_number": "3\"-P-40204-A1-N"
+   }
+  },
+  {
+   "id": "P01.L6.3",
+   "type": "PipeSegment",
+   "label": "3\"-P-40204-A1-N",
+   "provenance": [
+    {
+     "page": 1,
+     "sheet": "40-DD-02-PR-PID-0001"
+    }
+   ],
+   "tag": "3\"-P-40204-A1-N",
+   "attributes": {
+    "line": "L6",
+    "line_number": "3\"-P-40204-A1-N"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "P01.L1.1",
+   "target": "P01.V1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.V1",
+   "target": "P01.L1.2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L2.1",
+   "target": "P01.V2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.V2",
+   "target": "P01.L2.2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L3.1",
+   "target": "P01.V3",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.V3",
+   "target": "P01.L3.2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L3.2",
+   "target": "PSV-0201",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "PSV-0201",
+   "target": "P01.L3.3",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L4.1",
+   "target": "P01.V4",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.V4",
+   "target": "P01.L4.2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L6.1",
+   "target": "P01.V5",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.V5",
+   "target": "P01.L6.2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L6.2",
+   "target": "LV-0201",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "LV-0201",
+   "target": "P01.L6.3",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.OPC1",
+   "target": "P01.L1.1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L1.2",
+   "target": "40-V-0201",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "40-V-0201",
+   "target": "P01.L2.1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L2.2",
+   "target": "P01.OPC2",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "40-V-0201",
+   "target": "P01.L3.1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L3.3",
+   "target": "P01.OPC3",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "BOUNDARY:NIT",
+   "target": "P01.L4.1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L4.2",
+   "target": "40-V-0201",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "40-V-0201",
+   "target": "P01.L5.1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L5.1",
+   "target": "40-P-0201",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "40-P-0201",
+   "target": "P01.L6.1",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "P01.L6.3",
+   "target": "P01.OPC4",
+   "type": "FLOWS_TO",
+   "attributes": {}
+  },
+  {
+   "source": "PI-0203",
+   "target": "P01.L1.2",
+   "type": "MEASURES",
+   "attributes": {}
+  },
+  {
+   "source": "PI-0203#2",
+   "target": "P01.L6.1",
+   "type": "MEASURES",
+   "attributes": {}
+  },
+  {
+   "source": "LT-0201",
+   "target": "40-V-0201",
+   "type": "MEASURES",
+   "attributes": {}
+  },
+  {
+   "source": "LT-0201",
+   "target": "LIC-0201",
+   "type": "SIGNAL_TO",
+   "attributes": {
+    "kind": "electric",
+    "purpose": "measure"
+   }
+  },
+  {
+   "source": "LIC-0201",
+   "target": "LV-0201",
+   "type": "SIGNAL_TO",
+   "attributes": {
+    "kind": "electric",
+    "purpose": "control"
+   }
+  }
+ ],
+ "issues": [
+  {
+   "severity": "warning",
+   "code": "duplicate_tag",
+   "message": "tag PI-0203 is used for two items on sheet 40-DD-02-PR-PID-0001",
+   "node": "PI-0203#2",
+   "page": 1,
+   "bbox": [
+    0.3977,
+    0.6675,
+    0.4137,
+    0.6903
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "unnumbered_lines",
+   "message": "1 line(s) without a line number (L3)",
+   "page": 1
+  },
+  {
+   "severity": "info",
+   "code": "unmatched_off_page",
+   "message": "connector 'FROM FEED' goes to 40-DD-01-PR-PID-0003, which is not in this set",
+   "node": "P01.OPC1",
+   "page": 1,
+   "bbox": [
+    0.05,
+    0.3296,
+    0.1115,
+    0.3456
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "unmatched_off_page",
+   "message": "connector 'TO FLARE KO DRUM' goes to 40-DD-02-PR-PID-0004, which is not in this set",
+   "node": "P01.OPC2",
+   "page": 1,
+   "bbox": [
+    0.7675,
+    0.2136,
+    0.829,
+    0.2297
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "unmatched_off_page",
+   "message": "connector 'TO FLARE' goes to 40-DD-02-PR-PID-0004, which is not in this set",
+   "node": "P01.OPC3",
+   "page": 1,
+   "bbox": [
+    0.1588,
+    0.2008,
+    0.2212,
+    0.2169
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "unmatched_off_page",
+   "message": "connector 'TO STORAGE' goes to 40-DD-02-PR-PID-0005, which is not in this set",
+   "node": "P01.OPC4",
+   "page": 1,
+   "bbox": [
+    0.7056,
+    0.5937,
+    0.7675,
+    0.6098
+   ]
+  }
+ ]
+}
