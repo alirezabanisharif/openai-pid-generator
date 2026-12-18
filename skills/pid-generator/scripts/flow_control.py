@@ -1,0 +1,139 @@
+"""Self-contained A3 flow loop. Uses only Python's standard library."""
+from pathlib import Path
+from html import escape
+import json, os, re, xml.etree.ElementTree as ET
+
+out=Path(os.environ.get("PID_OUTPUT", "/mnt/data" if Path("/mnt/data").is_dir() else "."))
+out.mkdir(exist_ok=True,parents=True)
+base=out/"flow-control-pid"
+navy,ink,muted,rule,blue,teal,white="#10354B","#213B4E","#516A78","#A8BDC6","#2054BC","#007869","#FFFFFF"
+W,H=1260,891
+svg=['<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1260 891" font-family="Helvetica,Arial,sans-serif">']
+pdf=["0.94488189 0 0 -0.94488189 0 841.88976 cm 1 J 1 j"]
+def rgb(c):
+    return " ".join("%.4f"%(int(c[i:i+2],16)/255) for i in [1,3,5])
+def path(d,c=ink,w=1.6,f=None,dash=False):
+    a=' stroke-dasharray="6 5"' if dash else ""
+    svg.append(f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="{f or "none"}" stroke-linejoin="round" stroke-linecap="round"{a}/>')
+    s=" ".join(v.strip()+" "+k.lower() for k,v in re.findall("([MLC])([^MLCZ]+)",d))
+    pdf.append(f'{rgb(c)} RG {w} w {"[6 5]" if dash else "[]"} 0 d '+(rgb(f)+" rg " if f else "")+s+(" h" if d.endswith("Z") else "")+(" B" if f else " S"))
+def line(x,y,X,Y,c=rule,w=1):
+    path(f"M{x} {y} L{X} {Y}",c,w)
+def box(x,y,a,b,c=ink,f=None,w=1):
+    path(f"M{x} {y} L{x+a} {y} L{x+a} {y+b} L{x} {y+b}Z",c,w,f)
+def disc(x,y,r,f=white):
+    h=round(.552285*r,3)
+    path(f"M{x+r} {y} C{x+r} {y+h} {x+h} {y+r} {x} {y+r} C{x-h} {y+r} {x-r} {y+h} {x-r} {y} C{x-r} {y-h} {x-h} {y-r} {x} {y-r} C{x+h} {y-r} {x+r} {y-h} {x+r} {y}Z",ink,2,f)
+def txt(x,y,t,z=13,b=False,c=navy,mid=False):
+    svg.append(f'<text x="{x}" y="{y}" font-size="{z}" font-weight="{700 if b else 400}" text-anchor="{"middle" if mid else "start"}" fill="{c}">{escape(t)}</text>')
+    if mid:
+        x-=sum(.28 if q in " .Iil" else .33 if q in "-/" else .556 if q.isdigit() or q.islower() else .69 for q in t)*z/2
+    pdf.append(f'BT /F{2 if b else 1} {z} Tf {rgb(c)} rg 1 0 0 -1 {x:.2f} {y} Tm <{t.encode("ascii").hex()}> Tj ET')
+def valve(x,y):
+    path(f"M{x-16} {y-10} L{x+16} {y+10} L{x+16} {y-10} L{x-16} {y+10}Z",ink,1.9,white)
+def arrow(x,y,c=blue):
+    path(f"M{x} {y} L{x-12} {y+5} L{x-9} {y} L{x-12} {y-5}Z",c,1,c)
+
+box(22,22,1216,847,navy,white,1.8)
+txt(50,58,"TRANSFER SYSTEMS     /     PIPING AND INSTRUMENTATION DIAGRAM",13,True,teal)
+txt(49,101,"Pump discharge flow control",32,True)
+txt(973,60,"CONCEPT    /    FOR REVIEW",15,True,"#AC3924")
+txt(973,96,"PID-100-001    /    A    /    1 OF 1",14,True)
+line(50,122,1210,122)
+ports={"IN":[(145,395)],"HV-101":[(194,395),(226,395)],"P-101":[(288,395),(353,330)],
+       "NRV-101":[(448,330),(480,330)],"FE-101":[(585,330),(595,330)],
+       "FV-101":[(900,330),(932,330)],"HV-102":[(1014,330),(1046,330)],"OUT":[(1100,330)]}
+order=list(ports)
+signals=[("FT-101","FIC-101",[(618,215),(723,215)]),("FIC-101","FV-101",[(779,215),(916,215),(916,269)])]
+links=[]
+for i,j in zip(order,order[1:]):
+    a,b=ports[i][-1],ports[j][0]
+    assert a[1]==b[1] and a[0]<b[0]
+    links.append([i,j,a,b])
+    line(*a,*b,blue,3)
+path("M51 380 L130 380 L145 395 L130 410 L51 410Z",blue,1.7,white)
+txt(94,400,"FEED",14,True,blue,True)
+path("M1100 315 L1195 315 L1210 330 L1195 345 L1100 345Z",blue,1.7,white)
+txt(1150,335,"TO HEADER",13,True,blue,True)
+valve(210,395)
+txt(210,370,"HV-101",14,True,navy,True)
+arrow(278,395)
+path("M294 450 L313 415 L347 415 L366 450Z",ink,1.6,"#D6E4E8")
+path("M346 359 L346 330 L360 330 L360 371Z",ink,2,"#EFF5F4")
+disc(330,395,42,"#EFF5F4")
+disc(330,395,12)
+txt(330,477,"P-101",17,True,navy,True)
+txt(330,497,"Transfer pump",13,False,teal,True)
+arrow(426,330)
+path("M448 318 L480 330 L448 342Z",ink,1.8,ink)
+line(480,316,480,344,ink,2.4)
+txt(464,365,"NRV-101",14,True,navy,True)
+for x in (585,595):line(x,315,x,345,ink,2.4)
+line(590,243,590,333,ink,1.6)
+line(585,330,595,330,blue,3)
+txt(590,365,"FE-101",14,True,navy,True)
+for x,fn in [(590,"FT"),(751,"FIC")]:
+    if fn=="FIC": box(x-28,187,56,56,ink,white,1.8)
+    disc(x,215,28)
+    if fn=="FIC": line(x-28,215,x+28,215,ink,1.3)
+    txt(x,210,fn,14,True,navy,True)
+    txt(x,232,"101",14,False,navy,True)
+for src,dst,points in signals:
+    assert all((a==c) != (b==d) for (a,b),(c,d) in zip(points,points[1:]))
+    path("M"+" L".join(f"{x} {y}" for x,y in points),teal,2,None,True)
+arrow(722,215,teal)
+path("M916 268 L911 256 L921 256Z",teal,1,teal)
+txt(751,166,"FLOW CONTROL    /    LOOP 101",13,True,teal,True)
+valve(916,330)
+line(916,286,916,330,ink,1.8)
+path("M895 286 C895 263 937 263 937 286Z",ink,1.8,"#DDF4EE")
+txt(916,365,"FV-101",14,True,navy,True)
+valve(1030,330)
+txt(1030,365,"HV-102",14,True,navy,True)
+arrow(872,330)
+arrow(1092,330)
+txt(744,314,"P-1002",14,True,blue,True)
+txt(209,435,"P-1001",14,True,blue,True)
+line(700,452,752,452,blue,3)
+txt(764,457,"Process line",13)
+path("M902 452 L954 452",teal,2,None,True)
+txt(968,457,"Instrument signal",13)
+txt(700,490,"P-1001 and P-1002 are illustrative line identifiers.",13,False,muted)
+line(50,531,1210,531)
+txt(50,569,"EQUIPMENT AND INSTRUMENT REGISTER",16,True)
+rows=[("P-101","Centrifugal pump","Transfers feed to the header"),("HV-101 / HV-102","Manual valves","Isolate the transfer line"),("NRV-101","Check valve","Limits reverse flow"),("FE-101 / FT-101","Element and transmitter","Measure discharge flow"),("FIC-101","Indicating controller","Compares flow with setpoint"),("FV-101","Control valve","Adjusts flow to the header")]
+for i,row in enumerate([("TAG","FUNCTION","SERVICE")]+rows):
+    y=604+29*i
+    for x,s in zip([50,212,427],row):txt(x,y,s,13,i==0 or x==50,teal if i==0 else ink)
+    line(50,y+9,656,y+9,rule,.65)
+line(679,556,679,788)
+txt(704,569,"ASSUMPTIONS AND REVIEW ITEMS",16,True)
+for i,s in enumerate(["Illustrative steady operation with a single transfer pump.","Verify the pump duty, minimum flow and line specifications.","Setpoint, actuator supply and valve failure position are open.","Interlocks, drains, vents and relief design require separate review."]):
+    txt(704,607+i*28,"0"+str(i+1),13,True,teal)
+    txt(738,607+i*28,s,13)
+box(704,720,506,67,muted)
+for x in [774,980,1104]:line(x,720,x,787)
+for x,a,b in [(715,"REV","A"),(786,"DESCRIPTION","Initial review draft"),(991,"SCALE","NTS"),(1114,"SIZE","A3")]:
+    txt(x,742,a,11,True,muted)
+    txt(x,770,b,15,True)
+line(50,814,1210,814)
+txt(50,846,"P&ID GENERATOR     /     PID-100-001",13,True,teal)
+txt(704,846,"QUALIFIED ENGINEERING REVIEW REQUIRED",13,True,navy)
+txt(1051,846,"NOT FOR CONSTRUCTION",12,True,"#AC3924")
+def write(ext,data): (out/(base.name+ext)).write_bytes(data)
+raw=("\n".join(svg)+"\n</svg>").encode()
+ET.fromstring(raw)
+assert len(order)==8 and len(links)==7 and [a for a,b,p in signals]+[signals[-1][1]]==["FT-101","FIC-101","FV-101"]
+write(".svg",raw)
+stream=("\n".join(pdf)+"\n").encode()
+objects=[b"<< /Type /Catalog /Pages 2 0 R >>",b"<< /Type /Pages /Count 1 /Kids [3 0 R] >>",b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55118 841.88976] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",b"<< /Length %d >>\nstream\n"%len(stream)+stream+b"endstream"]
+doc=b"%PDF-1.4\n"; offsets=[]
+for i,obj in enumerate(objects,1):
+    offsets.append(len(doc))
+    doc+=b"%d 0 obj\n"%i+obj+b"\nendobj\n"
+xref=len(doc)
+doc+=b"xref\n0 7\n0000000000 65535 f \n"+b"".join(b"%010d 00000 n \n"%n for n in offsets)
+write(".pdf",doc+b"trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"%xref)
+write("_model.json",json.dumps(dict(status="Concept for review",ports=ports,links=links,signals=signals,register=rows),indent=2).encode())
+write("_review.md",b"# Flow loop 101\n\nChecked seven ordered horizontal pipe spans, two orthogonal signal paths, FT to FIC to FV tag order and SVG parsing. This standalone sample does not run the full rule checker or collision detection. Verify the draft visually. No sizing or approval is implied.\n")
+print("Written to",out.resolve())
