@@ -1,0 +1,4 @@
+*.zip binary
+*.pdf binary
+*.png binary
+/PID-Generator-OpenAI.zip export-ignore

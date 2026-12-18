@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openai-pid-generator",
+  "version": "1.0.0",
+  "description": "Draw and review piping and instrumentation diagrams for engineering review in ChatGPT and Codex.",
+  "author": {
+    "name": "Alireza Banisharif"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "P&ID Generator",
+        "shortDescription": "Draw and review P&IDs",
+        "longDescription": "Create conceptual or detailed piping and instrumentation diagrams for engineering review. Trace equipment, valves, lines and control loops. Review existing sheets from confirmed readings, flag rule findings and export drawings, models and reports. The full engine requires access to the bundled Python files.",
+        "developerName": "Alireza Banisharif",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Draw the sample flow control P&ID and export SVG and PDF.",
+          "Create the two-sheet conceptual ethanol P&ID and include its review reports.",
+          "Review my attached P&ID. Flag uncertain readings and mark confirmed findings."
+        ],
+        "brandColor": "#106D68",
+        "logo": "./assets/pid.svg",
+        "composerIcon": "./assets/pid.svg"
+      }
+    }
+  }
+}
