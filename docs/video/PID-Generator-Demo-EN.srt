@@ -1,0 +1,86 @@
+1
+00:00:00,100 --> 00:00:01,400
+Can you spot the mistake?
+
+2
+00:00:01,580 --> 00:00:02,978
+Here’s one pressure gauge.
+
+3
+00:00:03,120 --> 00:00:05,300
+And here’s another
+on the pump discharge.
+
+4
+00:00:05,480 --> 00:00:06,700
+Two different gauges.
+
+5
+00:00:06,760 --> 00:00:07,630
+Same tag.
+
+6
+00:00:07,760 --> 00:00:10,800
+That’s one of six mistakes
+we planted in this test drawing.
+
+7
+00:00:10,910 --> 00:00:13,935
+We gave P&ID Generator
+the tags and connections.
+
+8
+00:00:14,135 --> 00:00:15,460
+It caught all six.
+
+9
+00:00:15,680 --> 00:00:16,877
+Look at number four.
+
+10
+00:00:16,910 --> 00:00:19,010
+No check valve shown
+on the pump discharge.
+
+11
+00:00:19,220 --> 00:00:20,440
+Here’s one it drew.
+
+12
+00:00:20,540 --> 00:00:22,720
+Follow the vapour from
+the column on sheet one
+
+13
+00:00:22,760 --> 00:00:24,450
+to the condenser on sheet two.
+
+14
+00:00:24,610 --> 00:00:27,390
+Here’s the feed valve
+on the conceptual drawing.
+
+15
+00:00:27,720 --> 00:00:29,420
+Now look at the detailed view.
+
+16
+00:00:29,480 --> 00:00:30,600
+Spot the bypass?
+
+17
+00:00:30,790 --> 00:00:32,010
+Edit it in Visio,
+
+18
+00:00:32,070 --> 00:00:33,850
+or send the PDF for review.
+
+19
+00:00:34,010 --> 00:00:36,260
+The guide’s on GitHub,
+with the plugin.
+
+20
+00:00:36,570 --> 00:00:39,490
+P&ID Generator for ChatGPT.
