@@ -1,6 +1,6 @@
 {
   "name": "openai-pid-generator",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Draw and review piping and instrumentation diagrams for engineering review in ChatGPT and Codex.",
   "author": {
     "name": "Alireza Banisharif"

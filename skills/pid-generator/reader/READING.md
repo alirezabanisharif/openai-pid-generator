@@ -85,6 +85,8 @@ tile boxes in `manifest.json`; approximate is fine, it places the cloud.
 | `connector` | off-page flag: `direction` in/out, `text`, `drawing` (other drawing number), `line` |
 | `boundary` | a line end that is not another drawing: utility codes (NIT, IA, LPS), ATM, FLG, HCD, a named unit without a drawing number; `direction` source/sink |
 
+For an unnumbered bubble such as PI, LG, LT or LSLL, set "function" to the visible letters and omit "tag". Give each a unique local reading ID and a box. Keep the written status, including proposals, in data.status. Do not turn the local reading ID into a project tag. A proposed trip marked with a question mark is an uncertainty, never a confirmed trip edge. Use a separate source node for a disconnected line end and record the break. Do not join two items across blank paper. When the arrow and labels contradict each other, record exactly which way the graphic points, flag the conflict and do not infer missing hardware from that path.
+
 **Lines** run from one end to the other in flow order: `from`, `to` and the
 items in between in `via`. An end is an item id or a point on another line,
 `{"line": "L2", "after": "V5"}` (leave out `after` for the start of that

@@ -2,7 +2,7 @@
 
 Turn a process flow diagram (PFD) into a **conceptual P&ID**, develop it into a **detailed P&ID**, or **check an existing drawing** and trace each finding back to a numbered mark on the PDF.
 
-**[Download the plugin ZIP](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/PID-Generator-OpenAI.zip)** · [Read the user manual](docs/USER_MANUAL.md) · [Download the illustrated PDF manual](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/PID-Generator-User-Manual.pdf)
+**[Download the plugin ZIP · v1.2.0](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/PID-Generator-OpenAI.zip)** · [Read the user manual](docs/USER_MANUAL.md) · [Download the illustrated PDF manual](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/PID-Generator-User-Manual.pdf)
 
 ## Can you spot the mistake?
 
@@ -11,6 +11,14 @@ Turn a process flow diagram (PFD) into a **conceptual P&ID**, develop it into a 
 **[Download the 40-second demo](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4)** · [English captions](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.srt) · [Original 28-second cut](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-LinkedIn-EN.mp4)
 
 Two gauges share a tag. Can you find both before the markup appears? At 0:16, check the pump discharge against [finding 4](docs/examples/review-findings.md). At 0:25, compare the same feed valve on the conceptual and detailed sheets. [Video chapters and credits](docs/video/README.md)
+
+## What changed in 1.2.0
+
+- **Trace a route across sheets.** Check the start, destination, flow direction, ordered valves and matching continuations against an independently read connection schedule. Inspect the printed arrows and symbol gaps on the plots too.
+- **Keep instrument proposals visible.** A PI or LT bubble with no loop number is recorded as a visible function with an open tag. A proposed trip remains unconfirmed.
+- **See what changed on the drawing.** The review distinguishes a schedule update, partial detail and a detailed draft. A stream reference such as REF 5 cannot fill a missing project line number.
+
+[Run the route check](skills/pid-generator/references/route-review.md) · [Check the evidence for a revision](docs/USER_MANUAL.md#review-a-revision) · [Try the P02 exercise with fictional piping classes](skills/pid-generator/examples/p02_training/BASIS.md)
 
 ## One feed loop, two levels of detail
 
@@ -94,7 +102,9 @@ python -m pip install -r skills/pid-generator/requirements.txt
 python skills/pid-generator/scripts/generate.py ethanol --level conceptual --out build/conceptual
 python skills/pid-generator/scripts/generate.py ethanol --level detailed --out build/detailed
 python skills/pid-generator/scripts/generate.py exercise --out build/exercise
+python skills/pid-generator/scripts/generate.py p02-training --level detailed --out build/training
 python skills/pid-generator/tests/test_pid_rules.py
+python -m unittest discover -s skills/pid-generator/tests
 ```
 
 The [manual](docs/USER_MANUAL.md#run-locally) covers the other examples, output filenames and the separate workflow for a supplied PDF.
@@ -103,4 +113,4 @@ The [manual](docs/USER_MANUAL.md#run-locally) covers the other examples, output 
 
 The [rulebook](skills/pid-generator/references/pid-rules.md) draws on ANSI/ISA-5.1, ISO 10628-2 and ISO 14617 conventions. Use the project legend and client drafting requirements. Both levels produce **drafts for qualified engineering review**. A clean report does not certify compliance, confirm equipment sizing, validate safeguards or approve a drawing for construction.
 
-Version 1.0.0 · Alireza Banisharif · [MIT license](LICENSE)
+Version 1.2.0 · Alireza Banisharif · [MIT license](LICENSE)

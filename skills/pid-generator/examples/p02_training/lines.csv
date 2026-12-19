@@ -1,0 +1,16 @@
+ref,service,source,destination,p02_valves,sample_id,nps_in,class_code
+1,Feed,Feed boundary,P-101,HV-01,P-50101,4,DX1
+2,Pumped feed,P-101,C-101,NRV-01 HV-02,P-50102,4,DX1
+3,Overhead,C-101,E-101,,P-50103,12,VX1
+4,Condensate,E-101,V-101,,P-50104,6,DX1
+5,Reflux,P-102,C-101,NRV-02 HV-04,P-50105,3,DX1
+6,Distillate,V-101,Distillate boundary,HV-07,P-50106,2,DX1
+7,Kettle feed (net basis),C-101,E-102,,P-50107,8,DX1
+8,Pumped bottoms,P-103,Bottoms boundary,NRV-03 HV-06,P-50108,3,DX1
+A,Reflux suction,V-101,P-102,HV-03,P-50109,3,DX1
+B,Bottoms suction,E-102,P-103,HV-05,P-50110,3,DX1
+C,Boil-up,E-102,C-101,,P-50111,10,VX1
+D,Cooling water in,CWS,E-101,,CWS-50112,4,CX1
+E,Cooling water out,E-101,CWR,,CWR-50113,4,CX1
+F,LP steam,LPS,E-102,HV-08,LPS-50114,4,SX1
+G,Condensate return,E-102,LPC,,LPC-50115,2,SX1

@@ -1,0 +1,5 @@
+class_code,sample_service,allowed_commodities,allowed_nps_in,block_symbol,check_symbol
+DX1,Liquid,P,2 3 4 6 8,gate,check
+VX1,Vapour,P,10 12,gate,check
+CX1,Cooling water,CWS CWR,4,gate,check
+SX1,Steam and condensate,LPS LPC,2 4,gate,check

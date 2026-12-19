@@ -1,0 +1,7 @@
+sheet,service,measurement,transmitter,controller,final,controlled_ref,graphic_fail_code
+1,Feed flow,2,FT-0101,FIC-0101,FV-0101,2,FC
+1,Tray temperature,C-101,TT-0102,TIC-0102,TV-0102,F,FC
+1,Column inventory,C-101,LT-0104,LIC-0104,LV-0104,8,FO
+2,Overhead pressure,3,PT-0201,PIC-0201,PV-0201,E,FO
+2,Reflux flow,5,FT-0202,FIC-0202,FV-0202,5,FC
+2,Drum level,V-101,LT-0203,LIC-0203,LV-0203,6,FC
