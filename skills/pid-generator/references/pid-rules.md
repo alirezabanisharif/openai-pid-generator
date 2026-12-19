@@ -212,3 +212,7 @@ and vendor data stay HOLD on a detailed sheet until known.
 ## Written exceptions in a checked drawing
 
 A rule is sometimes broken on purpose: an air damper has no block valves, an open-vented tote has no drain. When the reading file gives an item `"exception": "<reason>"` (any rule) or `"exceptions": {"VL-05": "<reason>"}` (named rules or rule families such as `"VS"`), the check still lists the finding but lowers it to info and prints the reason, so the reviewer sees both.
+
+## Reading evidence
+
+READ-01 reports an instrument function shown without a loop number. Count it as a visible symbol only. Confirmation, status, signal, applicability and protection remain separate decisions. The equipment checks operate on depicted elements. A clean result never confirms that a proposal exists in the field.

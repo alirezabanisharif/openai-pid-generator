@@ -32,3 +32,26 @@ sheet.general_note("Illustrative line identifiers. Sizes and ratings require con
 The full examples write to PID_OUTPUT or the working directory. Use `scripts/generate.py` to set the destination explicitly. Use a fresh destination for each job. The full model contains equipment, nodes, tagged segments, connectors and crossing coordinates. The Markdown file lists findings and review limits. `references/pid-rules.md` identifies judgement items. Automated coverage depends on the drawing level. A crossing may be intentional. Check that the gap and connection dot match the drawing's meaning.
 
 For independent verification run `python tests/test_pid_rules.py` from the skill folder. For an existing PDF use the separate reader and checker described in `reader/READING.md`. Exercise inputs in `examples/check-demo` and `examples/check-demo2` include intentional mistakes. Never reuse those projects as design templates.
+
+
+## Establish the issue status before exporting
+
+1. Inspect the source revisions. Identify which pages contain process geometry. Record the line list, actual class sheets and control documents available for this job. An unfilled schedule can establish topology while leaving every line attribute unresolved.
+2. Keep PFD stream IDs, equipment or valve tags, reference letters and project line numbers separate. Preserve provisional valve status and record any conflicts before changing topology.
+3. For each physical or instrumentation change record the line or connection key, tag, source document and sheet location. Compare the rendered result with the requested level. Classify schedule-only changes as review only. Use partial detail for a supported subset with unresolved scope. With no visible changes to the agreed concept, a new revision or a restyled drawing does not meet the detailed request.
+4. Save the verified register as JSON for `python scripts/detail_gate.py REGISTER.json --out scope.json`. This is a data completeness check, not an automatic PDF reader. Add all in-scope connections and cite actual class and control sources if present. The example below records a single unresolved row.
+
+```json
+{
+  "training": false,
+  "connections": [{"ref": "2", "line_id": null, "size": null, "class_code": null}],
+  "class_sources": {},
+  "controls_in_scope": true,
+  "control_source": null,
+  "physical_changes": []
+}
+```
+
+Use a class code as a key and the observed source document and revision as its value in `class_sources`. Each member of `physical_changes` needs `ref`, `kind`, `item` and `basis`. The item states the tag or change and its sheet location. Use one of isolation, drain, vent, bypass, reducer, strainer, instrument, signal, trap, class_break, line_tag or other_piping. A key and a class name alone do not prove compatibility. Check drawings visually. A partial set of project documents can still support specific changes.
+
+The independent [P02 drafting exercise](../examples/p02_training/BASIS.md) supplies a fictional basis. It remains separate from any approved project data.
