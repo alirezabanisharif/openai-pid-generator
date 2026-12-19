@@ -99,6 +99,26 @@ def _frange_down(a, b, step):
 
 
 # ================================================================ line tags
+class ReviewID(str):
+    """Local reference for a visible instrument with no approved loop number."""
+    def __new__(cls, key):
+        if not isinstance(key, str) or not re.fullmatch(r"R[1-9][0-9]{0,2}", key):
+            raise ValueError("Expected a local review ID from R1 to R999")
+        return super().__new__(cls, key)
+
+
+class ScheduleRef(str):
+    """Printable schedule cross-reference, never a project line tag."""
+    def __new__(cls, key):
+        import re
+        if not isinstance(key, str) or not re.fullmatch(r"[a-zA-Z0-9._/-]{1,16}", key):
+            raise ValueError("Expected a schedule key, e.g. '5' or 'A'")
+        return super().__new__(cls, "REF " + key)
+
+    def __getnewargs__(self):
+        return (self[4:],)
+
+
 class LineTagFormat:
     """House anatomy of a line tag. Default: size-commodity-seq-class-insulation,
     e.g. 6"-FLL-00911-A12NR-E. order lists the fields as they appear."""
@@ -526,7 +546,9 @@ class PIDSheet(PFD):
 
     def _edge(self, a, b, run=None, minor=False, signal=False, tag=None):
         self.edges.append({"a": a, "b": b, "run": run, "minor": minor, "signal": signal,
-                           "tag": tag})
+                           "tag": None if isinstance(tag, ScheduleRef) else tag})
+        if isinstance(tag, ScheduleRef):
+            self.edges[-1]["schedule_ref"] = tag[4:]
         return len(self.edges) - 1
 
     # ------------------------------------------------------------ frame
@@ -983,9 +1005,12 @@ class PIDSheet(PFD):
         r = r or (17 if kind in ("plc", "sis") else
                   15 if len(func) >= 4 or len(loop) >= 5 else 14)
         sq = r
+        draft = isinstance(loop, ReviewID)
+        ink = "#74388e" if draft else INK
+        outline = "#74388e" if draft else LINE
         if kind in ("dcs", "plc", "sis"):
             self.add(f'<rect x="{cx-sq}" y="{cy-sq}" width="{2*sq}" height="{2*sq}" '
-                     f'fill="#ffffff" stroke="{LINE}" stroke-width="{W_SYM}"/>')
+                     f'fill="#ffffff" stroke="{outline}" stroke-width="{W_SYM}"/>')
         if kind in ("plc", "sis"):
             self._poly([(cx, cy - sq), (cx + sq, cy), (cx, cy + sq), (cx - sq, cy)])
         elif kind == "computer":
@@ -993,7 +1018,7 @@ class PIDSheet(PFD):
             self._poly([(cx - k, cy), (cx - k / 2, cy - k * 0.87), (cx + k / 2, cy - k * 0.87),
                         (cx + k, cy), (cx + k / 2, cy + k * 0.87), (cx - k / 2, cy + k * 0.87)])
         else:
-            self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="{LINE}" '
+            self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="{outline}" '
                      f'stroke-width="{W_SYM}"/>')
         half = r * (0.7 if kind in ("plc", "sis") else 1.0)
         if loc == "central":
@@ -1007,7 +1032,7 @@ class PIDSheet(PFD):
         for yy, s_, wt in ((cy - 2.5, func, "bold"), (cy + 9.5, loop, "normal")):
             self.texts.append({"box": (cx - 12, yy - 6.3, cx + 12, yy + 1.9), "s": s_,
                                "internal": True})
-            self.add(f'<text x="{cx}" y="{yy}" font-size="8.5" font-weight="{wt}" fill="{INK}" '
+            self.add(f'<text x="{cx}" y="{yy}" font-size="8.5" font-weight="{wt}" fill="{ink}" '
                      f'text-anchor="middle" stroke="#ffffff" stroke-width="2.6" '
                      f'paint-order="stroke">{esc(s_)}</text>')
         self._depth -= 1
@@ -1022,6 +1047,8 @@ class PIDSheet(PFD):
                          ikind=kind)
         info = {"tag": tag, "func": func, "loop": loop, "loc": loc, "kind": kind,
                 "cx": cx, "cy": cy, "r": r, "node": nid, "box": o["box"]}
+        if draft:
+            self.nodes[nid].update(status="HOLD", review_id=str(loop), display_label=tag)
         self.instruments.setdefault(tag, []).append(info)
         return info
 
@@ -1977,7 +2004,8 @@ class PIDSheet(PFD):
         if self.holds:
             y = self._head(x0, x1, y + 4, "HOLDS") + 14
             for i, hd in enumerate(sorted(set(self.holds))):
-                self.t(xi, y, f"H{i+1}  {hd}", size=8.6, fill=HOLD)
+                prefix = "" if hd.startswith(f"{i+1:02d}   ") else f"H{i+1}  "
+                self.t(xi, y, prefix + hd, size=8.6, fill=HOLD)
                 y += 12
         if self.color and self.services_used:
             y = self._head(x0, x1, y + 4, "LINE COLOURS") + 14
@@ -2283,9 +2311,12 @@ class PIDSheet(PFD):
                          abs(self.nodes[self.edges[i]["a"]]["pos"][1] -
                              self.nodes[self.edges[i]["b"]]["pos"][1]) for i in es)
             stub = length < 45 and not (pk & {"valve", "check", "cv", "onoff"})
-            if not tags and not at_nozzle and not in_station and not stub and \
+            labelled = any(self.edges[i].get("schedule_ref") for i in es)
+            if not tags and (labelled or not (at_nozzle or in_station or stub)) and \
                     not all(self.edges[i]["minor"] for i in es):
-                add("LN-01", "error", self._describe(es), "pipe piece has no line tag")
+                keys = sorted({self.edges[i]["schedule_ref"] for i in es if self.edges[i].get("schedule_ref")})
+                ref = ("REF " + ", ".join(keys) + " / ") if keys else ""
+                add("LN-01", "error", ref + self._describe(es), "pipe piece has no line tag")
             if len(tags) > 1:
                 add("LN-02", "error", self._describe(es),
                     f"one pipe piece carries several tags: {', '.join(sorted(tags))}")
@@ -2514,7 +2545,9 @@ class PIDSheet(PFD):
                 f = info["func"]
                 if info["kind"] in ("psv", "cv", "onoff", "regulator"):
                     continue
-                if not re.match(r"^[A-Z]{1,6}$", f) or not re.match(r"^[0-9]{2,6}[A-Z]?\d?$", info["loop"]):
+                if isinstance(info["loop"], ReviewID):
+                    add("IN-01", "warning", tag, "local review ID only. Confirm instrument tag and loop number")
+                elif not re.match(r"^[A-Z]{1,6}$", f) or not re.match(r"^[0-9]{2,6}[A-Z]?\d?$", info["loop"]):
                     add("IN-01", "warning", tag, "tag should be function letters + loop number")
                 ctrl = len(f) >= 2 and "C" in f[1:] and not f.endswith("CV")
                 if ctrl and info["kind"] == "discrete" and info["loc"] == "field":
@@ -2744,10 +2777,16 @@ class PIDSheet(PFD):
         for es in self._pieces():
             tags = sorted({self.edges[i]["tag"] for i in es if self.edges[i]["tag"]})
             nodes = sorted({self.edges[i][k] for i in es for k in ("a", "b")})
-            pieces.append({"tags": tags, "nodes": nodes})
+            piece = {"tags": tags, "nodes": nodes}
+            refs = sorted({self.edges[i]["schedule_ref"] for i in es if "schedule_ref" in self.edges[i]})
+            if refs:
+                piece["schedule_refs"] = refs
+            pieces.append(piece)
         return {"drawing": {"number": self.dwg_no, "rev": self.rev, "title": self.title_,
                             "sheet": self.sheet_no, "status": self.status},
-                "equipment": eqs, "nodes": list(self.nodes.values()), "edges": self.edges,
+                "equipment": eqs, "nodes": [dict(n, tag=None, loop=None)
+                    if n["kind"] == "instrument" and n.get("review_id") else n
+                    for n in self.nodes.values()], "edges": self.edges,
                 "pieces": pieces, "signals": self.signals, "connectors": self.connectors,
                 "crossings": [{"routes":[a,b],"x":x,"y":y} for a,b,x,y in self.crossings()],
                 "notes": self.notes_, "references": self.refs}

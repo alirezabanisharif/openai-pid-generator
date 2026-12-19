@@ -521,6 +521,10 @@ class Checker:
             if x["type"] != "Instrument":
                 continue
             role = g.attr(i, "role")
+            if g.attr(i, "function_only"):
+                ref = g.attr(i, "isa_letters")
+                self.add("READ-01", "warning", [i], f"{ref} ({i}) shown without a loop number. "
+                         "Confirm identity, exact connection and status. No operating or protective function verified.")
             alarms = self._alarms(i)
             if role == "controller":
                 if not g.sig_in[i] and not g.measured_by.get(i):
