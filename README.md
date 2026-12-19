@@ -6,11 +6,11 @@ Turn a process flow diagram (PFD) into a **conceptual P&ID**, develop it into a 
 
 ## Can you spot the mistake?
 
-[![A pressure gauge and the opening question of the 40-second P&ID Generator demo. Download the English MP4.](docs/video/preview.jpg)](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4)
+[![Watch on YouTube: How to Install P&ID Generator in ChatGPT and Review a Drawing](docs/video/youtube-cover.jpg)](https://youtu.be/B0QJsxqHc1M)
 
-**[Download the 40-second demo](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4)** · [English captions](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.srt) · [Original 28-second cut](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-LinkedIn-EN.mp4)
+**[Watch the setup and review video on YouTube](https://youtu.be/B0QJsxqHc1M)** (1:23, English captions)
 
-Two gauges share a tag. Can you find both before the markup appears? At 0:16, check the pump discharge against [finding 4](docs/examples/review-findings.md). At 0:25, compare the same feed valve on the conceptual and detailed sheets. [Video chapters and credits](docs/video/README.md)
+Two gauges share a tag. Can you find both before the markup appears? At [0:57](https://youtu.be/B0QJsxqHc1M?t=57), check the pump discharge against [finding 4](docs/examples/review-findings.md). At [1:06](https://youtu.be/B0QJsxqHc1M?t=66), compare the same feed valve on the conceptual and detailed sheets. [Video chapters and credits](docs/video/README.md)
 
 ## What changed in 1.2.0
 

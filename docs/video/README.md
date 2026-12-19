@@ -1,12 +1,29 @@
 # Can you spot the mistake?
 
+[![Watch on YouTube: How to Install P&ID Generator in ChatGPT and Review a Drawing](youtube-cover.jpg)](https://youtu.be/B0QJsxqHc1M)
+
+**[Watch on YouTube](https://youtu.be/B0QJsxqHc1M)** · [Open the user manual](../USER_MANUAL.md)
+
+## YouTube chapters
+
+| Time | What happens |
+|---|---|
+| [0:00](https://youtu.be/B0QJsxqHc1M?t=0) | Two pressure gauges, one tag |
+| [0:11](https://youtu.be/B0QJsxqHc1M?t=11) | Download the ZIP and install the plugin in ChatGPT |
+| [0:28](https://youtu.be/B0QJsxqHc1M?t=28) | Start a chat and trace the signal on the PDF |
+| [0:44](https://youtu.be/B0QJsxqHc1M?t=44) | Review a drawing and check six planted issues |
+| [1:00](https://youtu.be/B0QJsxqHc1M?t=60) | Compare conceptual and detailed P&IDs |
+| [1:12](https://youtu.be/B0QJsxqHc1M?t=72) | Edit in Visio, share a PDF and find the manual |
+
+## Earlier 40-second demo
+
 [![Video cover showing the pressure gauge](preview.jpg)](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4)
 
 [Download the 40-second video](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.mp4) · [English subtitles](https://github.com/alirezabanisharif/openai-pid-generator/raw/refs/heads/main/docs/video/PID-Generator-Demo-EN.srt) · [Open the user manual](../USER_MANUAL.md)
 
-Both videos use English narration, a 4:5 frame at 1080 × 1350 and 30 frames per second. To use subtitles, download the matching MP4 and SRT to the same folder and enable subtitles in your player.
+Both downloadable MP4 videos use English narration, a 4:5 frame at 1080 × 1350 and 30 frames per second. To use subtitles, download the matching MP4 and SRT to the same folder and enable subtitles in your player.
 
-## Follow the demo
+### Follow the 40-second demo
 
 | Time | What to look for |
 |---|---|
