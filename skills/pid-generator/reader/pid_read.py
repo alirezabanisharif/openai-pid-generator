@@ -194,6 +194,20 @@ def isa(tag):
     return (m.group(1), m.group(2)) if m else ("", "")
 
 
+def instrument_code(tag=None, function=None):
+    """Read an unnumbered instrument function without inventing a tag or loop."""
+    letters, number = isa(tag)
+    if letters:
+        return letters, number
+    raw = str(function or tag or "").strip().upper()
+    if re.fullmatch(r"[A-Z]{2,6}", raw) and raw[:1] in VARIABLE and raw not in {
+            "HOLD", "OPEN", "TBD", "TBC", "NONE", "FIELD", "LEVEL", "FLOW", "PRESS"}:
+        # Only accept a bare function on an instrument. Never use free-text notes.
+        if re.fullmatch(r"(?:[PLTFADQZV](?:D)?(?:I|IT|G|T|C|IC|R|IR|S|A|IA)(?:H{1,2}|L{1,2})?|[PF]E)", raw):
+            return raw, ""
+    return isa(raw) if not tag else ("", "")
+
+
 def instrument_role(letters):
     if not letters:
         return "unknown"
@@ -311,9 +325,10 @@ class Builder:
                 self.node(gid, "Component", page, sname, tag=tag, kind=it.get("kind"), name=it.get("name"),
                           box=box, attributes=attrs)
             elif typ == "instrument":
-                letters, num = isa(tag or it.get("function", ""))
+                letters, num = instrument_code(tag, it.get("function") or (it.get("data") or {}).get("function"))
                 self.node(gid, "Instrument", page, sname, tag=tag, kind=instrument_role(letters), box=box,
                           attributes=dict(it.get("data", {}), isa_letters=letters,
+                                          function_only=bool(letters and not num),
                                           variable=VARIABLE.get(letters[:1]), role=instrument_role(letters),
                                           location=it.get("location", "field"), loop=num,
                                           alarms=it.get("alarms")))
