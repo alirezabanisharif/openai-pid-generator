@@ -60,6 +60,36 @@ review report. Identify which checks ran and any checks you could not run.
 
 **Compare the example.** In [Rev A](examples/ethanol-conceptual.pdf), locate the feed control valve FV-0101 on sheet 1. In [Rev B](examples/ethanol-detailed.pdf), locate the same tag and trace the surrounding block valves, reducers, drain and bypass. Colour is a display default. The engineering difference is the extra detail and the rules applied to it. Both sheets remain review drafts.
 
+## Review a revision
+
+Use one approved source as the basis. If the drawings disagree about a pump suction or return path, show the alternatives separately and ask the engineer to confirm the connection. Preserve the source tags and provisional status.
+
+> Use the attached revision and its connection schedule. Trace each path from source to destination, including both ends of each off-page connection. Compare the valve order and flow arrows. List disconnected symbols and uncertain tags. Keep missing line numbers, sizes, classes and control decisions on HOLD. Return the sheet models, vector PDF, findings, software version and the checks that ran.
+
+| Report status | What it means |
+|---|---|
+| Review only | The comparison found no documented physical change. A new table alone does not add piping detail. |
+| Partial detail | The drawing includes supported changes. Some of the requested basis is still missing. |
+| Detailed draft for review | The recorded change and input checks are complete. An engineer still has to verify them. |
+
+**Read the labels.** A REF label identifies a schedule row. Missing line numbers remain open under LN-01. In a review drawing, purple R1, R2 and similar bubble labels are local review references. READ-01 flags a function recorded without a loop number on an existing drawing. A visible instrument alone cannot confirm a trip.
+
+**Check the evidence locally.** Follow the [drawing guide](../skills/pid-generator/references/drawing-guide.md) for a verified register of connection rows, class sources and changes. Use the [route guide](../skills/pid-generator/references/route-review.md) for the separate directed comparison. Replace the filenames below with the files for your drawing.
+
+```sh
+python skills/pid-generator/scripts/detail_gate.py register.json --out assessment.json
+python skills/pid-generator/scripts/route_check.py routes.json sheet1_model.json sheet2_model.json
+```
+
+The route comparison supports unbranched main paths with one schedule key, including a single matched transfer between two sheets. Inspect branches, unverified readings, drawn gaps and arrowheads separately. Report comparisons that could not run.
+
+**Try a controlled example.** The [P02 training basis](../skills/pid-generator/examples/p02_training/BASIS.md) supplies fictional line classes and loops. Compare the two versions generated below. Keep its sample values separate from project data.
+
+```sh
+python skills/pid-generator/scripts/generate.py p02-training --level conceptual --out build/training-concept
+python skills/pid-generator/scripts/generate.py p02-training --level detailed --out build/training-detail
+```
+
 ## Match two sheets
 
 ```text
@@ -166,4 +196,4 @@ For an existing PDF, start with `python skills/pid-generator/reader/pid_read.py 
 
 The [rulebook](../skills/pid-generator/references/pid-rules.md) references ANSI/ISA-5.1, ISO 10628-2 and ISO 14617. The project legend and agreed specifications govern the drawing. A qualified engineer must assess design intent, operating conditions, sizing, materials and protective functions. Neither drawing level constitutes construction approval.
 
-Version 1.0.0 · Alireza Banisharif · [Project home](../README.md)
+Version 1.2.0 · Alireza Banisharif · [Project home](../README.md)
